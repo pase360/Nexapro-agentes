@@ -1,0 +1,92 @@
+name: Agentes
+on:
+  schedule:
+    - cron: "0 12 * * 1-5"   # lunes a viernes 9:00 Argentina: busca, verifica y envía
+    - cron: "15 * * * *"      # cada hora: lee mails, responde y obedece tus órdenes de Telegram
+    - cron: "0 12 1 * *"     # día 1 de cada mes: cuánto cobrar
+  workflow_dispatch:
+    inputs:
+      tarea:
+        description: "preparar | diario | respuestas | cobrador | prueba"
+        required: true
+        default: "diario"
+jobs:
+  correr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAREA_MANUAL: ${{ github.event.inputs.tarea }}
+      CRON: ${{ github.event.schedule }}
+      EVENTO: ${{ github.event_name }}
+      ODOO_URL: ${{ secrets.ODOO_URL }}
+      ODOO_DB: ${{ secrets.ODOO_DB }}
+      ODOO_USER: ${{ secrets.ODOO_USER }}
+      ODOO_API_KEY: ${{ secrets.ODOO_API_KEY }}
+      ODOO_COMPANY_ID: ${{ secrets.ODOO_COMPANY_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEOAPIFY_API_KEY: ${{ secrets.GEOAPIFY_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASS: ${{ secrets.SMTP_PASS }}
+      MAIL_FROM: ${{ secrets.MAIL_FROM }}
+      MAIL_FROM_NOMBRE: ${{ secrets.MAIL_FROM_NOMBRE }}
+      IMAP_HOST: ${{ secrets.IMAP_HOST }}
+      IMAP_USER: ${{ secrets.IMAP_USER }}
+      IMAP_PASS: ${{ secrets.IMAP_PASS }}
+      EMPRESA_NOMBRE: ${{ secrets.EMPRESA_NOMBRE }}
+      EMPRESA_RAZON_SOCIAL: ${{ secrets.EMPRESA_RAZON_SOCIAL }}
+      EMPRESA_CUIT: ${{ secrets.EMPRESA_CUIT }}
+      EMPRESA_DOMICILIO: ${{ secrets.EMPRESA_DOMICILIO }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      MAX_MAILS_DIA: ${{ secrets.MAX_MAILS_DIA }}
+      MAX_LEADS_DIA: ${{ secrets.MAX_LEADS_DIA }}
+      MAX_BUSQUEDAS_WEB: ${{ secrets.MAX_BUSQUEDAS_WEB }}
+      CUOTA_DEFAULT: ${{ secrets.CUOTA_DEFAULT }}
+      CUOTA_PEDIDO_DEFAULT: ${{ secrets.CUOTA_PEDIDO_DEFAULT }}
+      AUTO_PASAR: ${{ secrets.AUTO_PASAR }}
+      AUTO_ENTREVISTA: ${{ secrets.AUTO_ENTREVISTA }}
+      AUTO_BUSQUEDA: ${{ secrets.AUTO_BUSQUEDA }}
+      GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+      WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+      WHATSAPP_PHONE_ID: ${{ secrets.WHATSAPP_PHONE_ID }}
+      WHATSAPP_NUMERO: ${{ secrets.WHATSAPP_NUMERO }}
+      WHATSAPP_API_VERSION: ${{ secrets.WHATSAPP_API_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Decidir tarea
+        id: t
+        run: |
+          if [ "$EVENTO" = "workflow_dispatch" ]; then T="$TAREA_MANUAL"
+          elif [ "$CRON" = "0 12 * * 1-5" ]; then T=diario
+          elif [ "$CRON" = "15 * * * *" ]; then T=respuestas
+          else T=cobrador; fi
+          echo "t=$T" >> "$GITHUB_OUTPUT"
+      - name: Ejecutar
+        run: |
+          case "${{ steps.t.outputs.t }}" in
+            preparar) python -m src.setup_odoo ;;
+            diario) python -m src.buscador && python -m src.verificador && python -m src.mensajero ;;
+            respuestas) python -m src.respuestas ;;
+            cobrador) python -m src.cobrador ;;
+            prueba) python -m src.mensajero prueba ;;
+            *) echo "Tarea desconocida"; exit 1 ;;
+          esac
+      - name: Avisar si falló
+        if: failure()
+        run: python -m src.avisar_error "Falló la tarea ${{ steps.t.outputs.t }}. Mira GitHub > Actions."
+      - name: Mantener el repositorio activo (GitHub pausa los horarios si pasan 60 días sin actividad)
+        if: github.event.schedule == '0 12 1 * *'
+        run: |
+          date -u > .keepalive
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add .keepalive
+          git commit -m "keepalive" || true
+          git push || true
