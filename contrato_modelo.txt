@@ -1,0 +1,25 @@
+CONTRATO DE SERVICIO DE CAPTACIÓN Y GESTIÓN DE CLIENTES
+
+Fecha: {FECHA}
+
+Entre {RAZON_SOCIAL}, CUIT {CUIT}, con domicilio en {DOMICILIO}, que opera bajo el nombre comercial "{EMPRESA}" (en adelante, "{EMPRESA}"), y {CLIENTE} (en adelante, "LA EMPRESA"), se acuerda lo siguiente:
+
+1. OBJETO. {EMPRESA} buscará posibles clientes para LA EMPRESA, los contactará, responderá sus consultas con la información que LA EMPRESA le haya brindado y le derivará a los interesados. Luego administrará la relación comercial recurrente con esos clientes: recibirá sus pedidos y los derivará a LA EMPRESA.
+
+2. CLIENTE VIGENTE. Es el cliente conseguido por {EMPRESA} que contrató a LA EMPRESA y continúa siendo su cliente. Deja de ser vigente cuando cualquiera de las partes informa su baja por mail.
+
+3. PRECIO. {PRECIO} Si no hay nada que cobrar en un mes, no se paga nada. {EMPRESA} emitirá una factura el día 1 de cada mes{FACTURA_DETALLE} y la enviará por mail. El pago se realizará por los medios que {EMPRESA} indique, incluido el cobro automático con la tarjeta que LA EMPRESA registre (que podrá cambiar o dar de baja en cualquier momento), dentro de los 10 días de recibida la factura.
+
+4. CANAL ÚNICO. Todo pedido de los clientes conseguidos por {EMPRESA} se gestionará por el canal de {EMPRESA}. LA EMPRESA no tomará pedidos de esos clientes por fuera de ese canal mientras el cliente esté vigente; si lo hiciera, el abono se devenga igualmente.
+
+5. SIN GARANTÍA DE RESULTADOS. {EMPRESA} no garantiza una cantidad mínima de clientes ni de ventas.
+
+6. INFORMACIÓN. LA EMPRESA es responsable de que los precios, condiciones y datos que brinde sean exactos y estén actualizados. {EMPRESA} no se obliga por información que LA EMPRESA no le haya proporcionado.
+
+7. DATOS PERSONALES Y CONFIDENCIALIDAD. Cada parte tratará los datos de los clientes conforme a la Ley 25.326 de Protección de Datos Personales y los usará solo para los fines de este contrato.
+
+8. VIGENCIA Y BAJA. El contrato es por tiempo indeterminado. Cualquiera de las partes puede darlo de baja avisando por mail con 30 días de anticipación. La baja no afecta las sumas devengadas hasta esa fecha.
+
+9. ACEPTACIÓN ELECTRÓNICA. LA EMPRESA acepta este contrato respondiendo por mail con la palabra ACEPTO e indicando su razón social, CUIT, domicilio y el nombre y cargo de quien acepta. {EMPRESA} conservará ese mail, con su fecha y hora, como constancia de la aceptación.
+
+10. LEY Y JURISDICCIÓN. Este contrato se rige por las leyes de la República Argentina. Para cualquier controversia, las partes se someten a los tribunales ordinarios competentes del domicilio de {EMPRESA}.
